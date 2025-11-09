@@ -1,0 +1,1199 @@
+{
+	"compiler": {
+		"version": "0.8.26+commit.8a97fa7a"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_bankCapUSDC",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_withdrawalThresholdUSDC",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "_uniswapRouter",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_usdc",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "KipuBankV3__CannotRemoveUSDC",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "attempted",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "available",
+						"type": "uint256"
+					}
+				],
+				"name": "KipuBankV3__ExceedsBankCapacity",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "requested",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "maxAllowed",
+						"type": "uint256"
+					}
+				],
+				"name": "KipuBankV3__ExceedsWithdrawalThreshold",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "requested",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "available",
+						"type": "uint256"
+					}
+				],
+				"name": "KipuBankV3__InsufficientBalance",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "KipuBankV3__InvalidDeadline",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "tokenA",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "tokenB",
+						"type": "address"
+					}
+				],
+				"name": "KipuBankV3__NoLiquidityPool",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "expected",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "received",
+						"type": "uint256"
+					}
+				],
+				"name": "KipuBankV3__SlippageTooHigh",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "reason",
+						"type": "string"
+					}
+				],
+				"name": "KipuBankV3__SwapFailed",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					}
+				],
+				"name": "KipuBankV3__TokenAlreadySupported",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					}
+				],
+				"name": "KipuBankV3__TokenNotSupported",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "KipuBankV3__TransferFailed",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "KipuBankV3__ZeroAddress",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "KipuBankV3__ZeroAmount",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					}
+				],
+				"name": "OwnableInvalidOwner",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "OwnableUnauthorizedAccount",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ReentrancyGuardReentrantCall",
+				"type": "error"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					}
+				],
+				"name": "SafeERC20FailedOperation",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "tokenIn",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountIn",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "usdcReceived",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newBalance",
+						"type": "uint256"
+					}
+				],
+				"name": "DepositMade",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "tokenIn",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountIn",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "usdcOut",
+						"type": "uint256"
+					}
+				],
+				"name": "SwapExecuted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "bool",
+						"name": "requiresSwap",
+						"type": "bool"
+					}
+				],
+				"name": "TokenAdded",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					}
+				],
+				"name": "TokenRemoved",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "user",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amountUSDC",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "remainingBalance",
+						"type": "uint256"
+					}
+				],
+				"name": "WithdrawalMade",
+				"type": "event"
+			},
+			{
+				"stateMutability": "nonpayable",
+				"type": "fallback"
+			},
+			{
+				"inputs": [],
+				"name": "BASIS_POINTS",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "MAX_SLIPPAGE_BP",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "NATIVE_TOKEN",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "addETHSupport",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "bool",
+						"name": "_requiresSwap",
+						"type": "bool"
+					}
+				],
+				"name": "addSupportedToken",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_tokenA",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_tokenB",
+						"type": "address"
+					}
+				],
+				"name": "checkLiquidityPool",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "hasLiquidity",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "depositETH",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_amount",
+						"type": "uint256"
+					}
+				],
+				"name": "depositToken",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_amount",
+						"type": "uint256"
+					}
+				],
+				"name": "estimateDepositOutput",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "estimatedUSDC",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getBankStats",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "totalUSDC",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "remainingCapacity",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "supportedTokensCount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "totalDeposits",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "totalWithdrawals",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getSupportedTokens",
+				"outputs": [
+					{
+						"internalType": "address[]",
+						"name": "tokens",
+						"type": "address[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					}
+				],
+				"name": "getTokenInfo",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "bool",
+								"name": "isSupported",
+								"type": "bool"
+							},
+							{
+								"internalType": "bool",
+								"name": "requiresSwap",
+								"type": "bool"
+							}
+						],
+						"internalType": "struct KipuBankV3.TokenInfo",
+						"name": "info",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					}
+				],
+				"name": "getTokenStats",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "totalDeposited",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "depositCount",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "totalSwappedToUSDC",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct KipuBankV3.TokenStats",
+						"name": "stats",
+						"type": "tuple"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_user",
+						"type": "address"
+					}
+				],
+				"name": "getUserBalance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "balance",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "i_bankCapUSDC",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "i_uniswapFactory",
+				"outputs": [
+					{
+						"internalType": "contract IUniswapV2Factory",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "i_uniswapRouter",
+				"outputs": [
+					{
+						"internalType": "contract IUniswapV2Router02",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "i_usdc",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "i_weth",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "i_withdrawalThresholdUSDC",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					}
+				],
+				"name": "removeSupportedToken",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "renounceOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "s_depositCount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "s_withdrawalCount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_amount",
+						"type": "uint256"
+					}
+				],
+				"name": "withdrawUSDC",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
+			}
+		],
+		"devdoc": {
+			"author": "Tomas Giardino",
+			"details": "Integra Uniswap V2 Router para swaps automáticos, mantiene toda la funcionalidad de V2      y respeta el bank cap en valor USDC",
+			"errors": {
+				"OwnableInvalidOwner(address)": [
+					{
+						"details": "The owner is not a valid owner account. (eg. `address(0)`)"
+					}
+				],
+				"OwnableUnauthorizedAccount(address)": [
+					{
+						"details": "The caller account is not authorized to perform an operation."
+					}
+				],
+				"ReentrancyGuardReentrantCall()": [
+					{
+						"details": "Unauthorized reentrant call."
+					}
+				],
+				"SafeERC20FailedOperation(address)": [
+					{
+						"details": "An operation with an ERC-20 token failed."
+					}
+				]
+			},
+			"events": {
+				"DepositMade(address,address,uint256,uint256,uint256)": {
+					"params": {
+						"amountIn": "Cantidad depositada en unidades del token",
+						"newBalance": "Nuevo balance total del usuario en USDC",
+						"tokenIn": "Token depositado (address(0) para ETH)",
+						"usdcReceived": "Cantidad de USDC recibida (post-swap si aplica)",
+						"user": "Dirección del usuario"
+					}
+				},
+				"SwapExecuted(address,address,uint256,uint256)": {
+					"params": {
+						"amountIn": "Cantidad de entrada",
+						"tokenIn": "Token de entrada",
+						"usdcOut": "USDC recibido del swap",
+						"user": "Usuario que realizó el depósito"
+					}
+				},
+				"TokenAdded(address,bool)": {
+					"params": {
+						"requiresSwap": "Si requiere swap a USDC",
+						"token": "Dirección del token"
+					}
+				},
+				"TokenRemoved(address)": {
+					"params": {
+						"token": "Dirección del token removido"
+					}
+				},
+				"WithdrawalMade(address,uint256,uint256)": {
+					"params": {
+						"amountUSDC": "Cantidad de USDC retirada",
+						"remainingBalance": "Balance restante en USDC",
+						"user": "Dirección del usuario"
+					}
+				}
+			},
+			"kind": "dev",
+			"methods": {
+				"addETHSupport()": {
+					"details": "ETH siempre requiere swap vía WETH"
+				},
+				"addSupportedToken(address,bool)": {
+					"details": "Solo USDC debe tener requiresSwap = false",
+					"params": {
+						"_requiresSwap": "Si el token debe swapearse a USDC o no",
+						"_token": "Dirección del token"
+					}
+				},
+				"checkLiquidityPool(address,address)": {
+					"params": {
+						"_tokenA": "Primera dirección de token",
+						"_tokenB": "Segunda dirección de token"
+					},
+					"returns": {
+						"hasLiquidity": "True si existe el par"
+					}
+				},
+				"constructor": {
+					"details": "El USDC se agrega automáticamente como token soportado sin swap",
+					"params": {
+						"_bankCapUSDC": "Límite máximo del banco en USDC (6 decimales)",
+						"_uniswapRouter": "Dirección del Uniswap V2 Router",
+						"_usdc": "Dirección del token USDC",
+						"_withdrawalThresholdUSDC": "Límite de retiro por transacción en USDC"
+					}
+				},
+				"depositETH()": {
+					"details": "El ETH se convierte a WETH y luego se swapea a USDC vía Uniswap V2"
+				},
+				"depositToken(address,uint256)": {
+					"details": "Si el token es USDC, se deposita directamente. Otros tokens se swapean.",
+					"params": {
+						"_amount": "Cantidad de tokens a depositar",
+						"_token": "Dirección del token ERC20"
+					}
+				},
+				"estimateDepositOutput(address,uint256)": {
+					"params": {
+						"_amount": "Cantidad a depositar",
+						"_token": "Token a depositar"
+					},
+					"returns": {
+						"estimatedUSDC": "USDC estimado a recibir (considerando slippage)"
+					}
+				},
+				"getBankStats()": {
+					"returns": {
+						"remainingCapacity": "Capacidad restante en USDC",
+						"supportedTokensCount": "Cantidad de tokens soportados",
+						"totalDeposits": "Número total de depósitos",
+						"totalUSDC": "Total de USDC en el banco",
+						"totalWithdrawals": "Número total de retiros"
+					}
+				},
+				"getSupportedTokens()": {
+					"returns": {
+						"tokens": "Array de direcciones de tokens soportados"
+					}
+				},
+				"getTokenInfo(address)": {
+					"params": {
+						"_token": "Dirección del token"
+					},
+					"returns": {
+						"info": "Estructura TokenInfo con la información"
+					}
+				},
+				"getTokenStats(address)": {
+					"params": {
+						"_token": "Dirección del token"
+					},
+					"returns": {
+						"stats": "Estructura TokenStats con las estadísticas"
+					}
+				},
+				"getUserBalance(address)": {
+					"params": {
+						"_user": "Dirección del usuario"
+					},
+					"returns": {
+						"balance": "Balance del usuario en USDC"
+					}
+				},
+				"owner()": {
+					"details": "Returns the address of the current owner."
+				},
+				"removeSupportedToken(address)": {
+					"details": "No se puede remover USDC",
+					"params": {
+						"_token": "Dirección del token a remover"
+					}
+				},
+				"renounceOwnership()": {
+					"details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+				},
+				"transferOwnership(address)": {
+					"details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+				},
+				"withdrawUSDC(uint256)": {
+					"details": "Los retiros siempre son en USDC independientemente del token depositado",
+					"params": {
+						"_amount": "Cantidad de USDC a retirar"
+					}
+				}
+			},
+			"stateVariables": {
+				"MAX_SLIPPAGE_BP": {
+					"details": "50 basis points = 0.5% de slippage máximo"
+				},
+				"s_balances": {
+					"details": "Todos los balances se mantienen en USDC para simplicidad"
+				}
+			},
+			"title": "KipuBankV3",
+			"version": 1
+		},
+		"userdoc": {
+			"events": {
+				"DepositMade(address,address,uint256,uint256,uint256)": {
+					"notice": "Emitido cuando un usuario realiza un depósito exitoso"
+				},
+				"SwapExecuted(address,address,uint256,uint256)": {
+					"notice": "Emitido cuando se realiza un swap exitoso"
+				},
+				"TokenAdded(address,bool)": {
+					"notice": "Emitido cuando se agrega un nuevo token soportado"
+				},
+				"TokenRemoved(address)": {
+					"notice": "Emitido cuando se remueve un token"
+				},
+				"WithdrawalMade(address,uint256,uint256)": {
+					"notice": "Emitido cuando un usuario realiza un retiro exitoso"
+				}
+			},
+			"kind": "user",
+			"methods": {
+				"BASIS_POINTS()": {
+					"notice": "Denominador para cálculos de basis points"
+				},
+				"MAX_SLIPPAGE_BP()": {
+					"notice": "Slippage máximo permitido para swaps (en basis points: 100 = 1%)"
+				},
+				"NATIVE_TOKEN()": {
+					"notice": "Dirección especial que representa ETH nativo"
+				},
+				"addETHSupport()": {
+					"notice": "Agrega soporte para ETH nativo (solo owner)"
+				},
+				"addSupportedToken(address,bool)": {
+					"notice": "Agrega un nuevo token soportado (solo owner)"
+				},
+				"checkLiquidityPool(address,address)": {
+					"notice": "Verifica si un par de tokens tiene liquidez en Uniswap"
+				},
+				"constructor": {
+					"notice": "Inicializa KipuBankV3 con los parámetros especificados"
+				},
+				"depositETH()": {
+					"notice": "Deposita ETH nativo, lo swapea a USDC y acredita al usuario"
+				},
+				"depositToken(address,uint256)": {
+					"notice": "Deposita tokens ERC20, los swapea a USDC si es necesario y acredita al usuario"
+				},
+				"estimateDepositOutput(address,uint256)": {
+					"notice": "Estima cuánto USDC recibirá un usuario por un depósito"
+				},
+				"getBankStats()": {
+					"notice": "Obtiene estadísticas generales del banco"
+				},
+				"getSupportedTokens()": {
+					"notice": "Obtiene la lista de tokens soportados"
+				},
+				"getTokenInfo(address)": {
+					"notice": "Obtiene información de un token"
+				},
+				"getTokenStats(address)": {
+					"notice": "Obtiene estadísticas de un token específico"
+				},
+				"getUserBalance(address)": {
+					"notice": "Obtiene el balance de un usuario en USDC"
+				},
+				"i_bankCapUSDC()": {
+					"notice": "Límite máximo del banco en USDC (con 6 decimales)"
+				},
+				"i_uniswapFactory()": {
+					"notice": "Dirección del Uniswap V2 Factory"
+				},
+				"i_uniswapRouter()": {
+					"notice": "Dirección del Uniswap V2 Router"
+				},
+				"i_usdc()": {
+					"notice": "Dirección del token USDC"
+				},
+				"i_weth()": {
+					"notice": "Dirección de WETH (para swaps de ETH)"
+				},
+				"i_withdrawalThresholdUSDC()": {
+					"notice": "Umbral máximo de retiro en USDC por transacción"
+				},
+				"removeSupportedToken(address)": {
+					"notice": "Remueve un token soportado (solo owner)"
+				},
+				"s_depositCount()": {
+					"notice": "Contador total de operaciones de depósito"
+				},
+				"s_withdrawalCount()": {
+					"notice": "Contador total de operaciones de retiro"
+				},
+				"withdrawUSDC(uint256)": {
+					"notice": "Retira USDC del banco"
+				}
+			},
+			"notice": "Smart contract bancario avanzado que acepta cualquier token soportado por Uniswap V2,         lo intercambia automáticamente a USDC y gestiona balances en USDC",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/KipuBankV3.sol": "KipuBankV3"
+		},
+		"evmVersion": "cancun",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"@openzeppelin/contracts/access/Ownable.sol": {
+			"keccak256": "0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8ed324d3920bb545059d66ab97d43e43ee85fd3bd52e03e401f020afb0b120f6",
+				"dweb:/ipfs/QmfEckWLmZkDDcoWrkEvMWhms66xwTLff9DDhegYpvHo1a"
+			]
+		},
+		"@openzeppelin/contracts/interfaces/IERC1363.sol": {
+			"keccak256": "0xd5ea07362ab630a6a3dee4285a74cf2377044ca2e4be472755ad64d7c5d4b69d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://da5e832b40fc5c3145d3781e2e5fa60ac2052c9d08af7e300dc8ab80c4343100",
+				"dweb:/ipfs/QmTzf7N5ZUdh5raqtzbM11yexiUoLC9z3Ws632MCuycq1d"
+			]
+		},
+		"@openzeppelin/contracts/interfaces/IERC165.sol": {
+			"keccak256": "0x0afcb7e740d1537b252cb2676f600465ce6938398569f09ba1b9ca240dde2dfc",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1c299900ac4ec268d4570ecef0d697a3013cd11a6eb74e295ee3fbc945056037",
+				"dweb:/ipfs/Qmab9owJoxcA7vJT5XNayCMaUR1qxqj1NDzzisduwaJMcZ"
+			]
+		},
+		"@openzeppelin/contracts/interfaces/IERC20.sol": {
+			"keccak256": "0x1a6221315ce0307746c2c4827c125d821ee796c74a676787762f4778671d4f44",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1bb2332a7ee26dd0b0de9b7fe266749f54820c99ab6a3bcb6f7e6b751d47ee2d",
+				"dweb:/ipfs/QmcRWpaBeCYkhy68PR3B4AgD7asuQk7PwkWxrvJbZcikLF"
+			]
+		},
+		"@openzeppelin/contracts/token/ERC20/IERC20.sol": {
+			"keccak256": "0x74ed01eb66b923d0d0cfe3be84604ac04b76482a55f9dd655e1ef4d367f95bc2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://5282825a626cfe924e504274b864a652b0023591fa66f06a067b25b51ba9b303",
+				"dweb:/ipfs/QmeCfPykghhMc81VJTrHTC7sF6CRvaA1FXVq2pJhwYp1dV"
+			]
+		},
+		"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol": {
+			"keccak256": "0x982c5cb790ab941d1e04f807120a71709d4c313ba0bfc16006447ffbd27fbbd5",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8150ceb4ac947e8a442b2a9c017e01e880b2be2dd958f1fa9bc405f4c5a86508",
+				"dweb:/ipfs/QmbcBmFX66AY6Kbhnd5gx7zpkgqnUafo43XnmayAM7zVdB"
+			]
+		},
+		"@openzeppelin/contracts/utils/Context.sol": {
+			"keccak256": "0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6a708e8a5bdb1011c2c381c9a5cfd8a9a956d7d0a9dc1bd8bcdaf52f76ef2f12",
+				"dweb:/ipfs/Qmax9WHBnVsZP46ZxEMNRQpLQnrdE4dK8LehML1Py8FowF"
+			]
+		},
+		"@openzeppelin/contracts/utils/ReentrancyGuard.sol": {
+			"keccak256": "0x11a5a79827df29e915a12740caf62fe21ebe27c08c9ae3e09abe9ee3ba3866d3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://3cf0c69ab827e3251db9ee6a50647d62c90ba580a4d7bbff21f2bea39e7b2f4a",
+				"dweb:/ipfs/QmZiKwtKU1SBX4RGfQtY7PZfiapbbu6SZ9vizGQD9UHjRA"
+			]
+		},
+		"@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+			"keccak256": "0x8891738ffe910f0cf2da09566928589bf5d63f4524dd734fd9cedbac3274dd5c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://971f954442df5c2ef5b5ebf1eb245d7105d9fbacc7386ee5c796df1d45b21617",
+				"dweb:/ipfs/QmadRjHbkicwqwwh61raUEapaVEtaLMcYbQZWs9gUkgj3u"
+			]
+		},
+		"@uniswap/v2-core/contracts/interfaces/IUniswapV2Factory.sol": {
+			"keccak256": "0xa7a60cac7084df79f5b6f5712cabadfc0bfcdb01b87fefa69ff826247b4ec4cd",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://9342b5600161690c567177b893785f443c80a4bf779a7dd80b038b3cdf5366c1",
+				"dweb:/ipfs/QmSg8eL7wHJHQic3KZVYjWFJChF5nTyTbA9n8YFRD9Lhq7"
+			]
+		},
+		"@uniswap/v2-periphery/contracts/interfaces/IUniswapV2Router01.sol": {
+			"keccak256": "0x2698329f35127559498658df11c438943f02c3e5bae5635689795019947dec54",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0316ab50a9e7e14f9b46df16b9fd29c5e5fd67f15ee3a944b501b60f5bb24d77",
+				"dweb:/ipfs/QmRYXcwSPhBGGtwDxJ3MFASkPvSMceXNWicVBT6yEeAdun"
+			]
+		},
+		"@uniswap/v2-periphery/contracts/interfaces/IUniswapV2Router02.sol": {
+			"keccak256": "0x5587f172bf56ac4435d970e05b16aec3e28323fb3aea3e4f5f568537bbbf7d3f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://6ca13b38e435e197709eb1e3f449c68543e20e18aa5456f21af4185fb916efbe",
+				"dweb:/ipfs/QmWwmMwFtjLh9jggHqJPuYk4jvGLyJzSQG9Kvj2Asi35v9"
+			]
+		},
+		"contracts/KipuBankV3.sol": {
+			"keccak256": "0xd36eaab6b5c5adbdd063df73659b128d33fe02fa9926cfd4fa323e8fb65a37fb",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://03821e5095a290d3d024865d65aa7bd01ddf267801a0a2d9a797bb39075da939",
+				"dweb:/ipfs/QmcGh3FF2dzoecZxtdQQrVY6HgJtoK5cA9J6KNkT8ZPYvb"
+			]
+		}
+	},
+	"version": 1
+}
